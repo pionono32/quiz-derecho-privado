@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación — Derecho Privado · Contratos</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eceae4;
+      color: #1c1c1c;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 20px 60px;
+    }
+
+    .container { width: 100%; max-width: 780px; }
+
+    /* ── CABECERA ── */
+    .site-header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #1a3a6b;
+    }
+    .site-header .inst {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #1a3a6b;
+      margin-bottom: 6px;
+    }
+    .site-header h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #0e2244;
+      margin-bottom: 4px;
+    }
+    .site-header .subtitle {
+      font-size: 0.82rem;
+      color: #5a6270;
+      font-style: italic;
+    }
+
+    /* ── PANTALLA INICIO ── */
+    #screen-start {
+      background: #fff;
+      border: 1px solid #c9c3b8;
+      border-top: 4px solid #1a3a6b;
+      padding: 44px 48px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    #screen-start h2 {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      color: #0e2244;
+      margin-bottom: 12px;
+    }
+    #screen-start .desc {
+      font-size: 0.92rem;
+      color: #4a5060;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      border-left: 3px solid #1a3a6b;
+      padding-left: 14px;
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .info-cell {
+      background: #f5f3ef;
+      border: 1px solid #d8d2c8;
+      padding: 16px 10px;
+      text-align: center;
+    }
+    .info-cell .val {
+      font-family: Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #1a3a6b;
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .info-cell .lbl {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7a7060;
+    }
+    .rules-box {
+      background: #f8f6f1;
+      border: 1px solid #d8d2c8;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 0.84rem;
+      color: #3a3a3a;
+      line-height: 1.8;
+    }
+    .rules-box strong { color: #0e2244; }
+    #attempt-label {
+      font-size: 0.8rem;
+      color: #7a7060;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    /* ── BOTONES ── */
+    .btn {
+      display: inline-block;
+      background: #1a3a6b;
+      color: #fff;
+      border: none;
+      padding: 13px 34px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn:hover { background: #0e2244; }
+    .btn-outline {
+      background: transparent;
+      color: #1a3a6b;
+      border: 2px solid #1a3a6b;
+    }
+    .btn-outline:hover { background: #1a3a6b; color: #fff; }
+
+    /* ── PANTALLA QUIZ ── */
+    #screen-quiz { display: none; }
+
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .q-counter {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #1a3a6b;
+    }
+    .q-score {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #2d6a4f;
+      letter-spacing: 0.5px;
+    }
+    .prog-track {
+      width: 100%;
+      height: 4px;
+      background: #d8d2c8;
+      margin-bottom: 22px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: #1a3a6b;
+      transition: width 0.35s ease;
+    }
+
+    .question-card {
+      background: #fff;
+      border: 1px solid #c9c3b8;
+      border-top: 4px solid #1a3a6b;
+      padding: 36px 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .q-topic {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1a3a6b;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8e4de;
+    }
+    .q-text {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      color: #0e2244;
+      line-height: 1.65;
+      margin-bottom: 26px;
+      font-weight: normal;
+    }
+
+    .opts-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      width: 100%;
+      background: #fafaf8;
+      border: 1px solid #ccc8c0;
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 0.9rem;
+      color: #2a2a2a;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+      font-family: inherit;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #1a3a6b;
+      background: #f0f4fb;
+    }
+    .opt-letter {
+      min-width: 26px;
+      height: 26px;
+      border: 1px solid #9a9080;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #1a3a6b;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: #fff;
+    }
+    .opt-btn.correct { border-color: #2d6a4f; background: #f0faf5; }
+    .opt-btn.correct .opt-letter { background: #2d6a4f; border-color: #2d6a4f; color: #fff; }
+    .opt-btn.wrong { border-color: #7b1d1d; background: #fdf0f0; }
+    .opt-btn.wrong .opt-letter { background: #7b1d1d; border-color: #7b1d1d; color: #fff; }
+    .opt-btn:disabled { cursor: default; }
+
+    /* ── FEEDBACK ── */
+    .feedback {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 20px;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      border-left: 4px solid;
+    }
+    .feedback.fb-correct {
+      border-color: #2d6a4f;
+      background: #f0faf5;
+    }
+    .feedback.fb-wrong {
+      border-color: #7b1d1d;
+      background: #fdf0f0;
+    }
+    .fb-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .fb-correct .fb-title { color: #2d6a4f; }
+    .fb-wrong .fb-title { color: #7b1d1d; }
+    .fb-body { color: #2a2a2a; }
+
+    .next-row {
+      display: none;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    /* ── RESULTADO ── */
+    #screen-result {
+      display: none;
+      background: #fff;
+      border: 1px solid #c9c3b8;
+      border-top: 4px solid #1a3a6b;
+      padding: 50px 48px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .result-header {
+      font-family: Georgia, serif;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #1a3a6b;
+      margin-bottom: 16px;
+    }
+    .nota-display {
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .nota-display.n-a { color: #1a4731; }
+    .nota-display.n-b { color: #7d5a00; }
+    .nota-display.n-c { color: #7a3800; }
+    .nota-display.n-d { color: #7b1d1d; }
+    .nota-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #5a6270;
+      margin-bottom: 32px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stat-cell {
+      border: 1px solid #d8d2c8;
+      background: #f5f3ef;
+      padding: 18px 10px;
+    }
+    .stat-num {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .stat-cell.sc-ok .stat-num { color: #1a4731; }
+    .stat-cell.sc-err .stat-num { color: #7b1d1d; }
+    .stat-cell.sc-pct .stat-num { color: #1a3a6b; }
+    .stat-lbl {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7a7060;
+    }
+    .result-msg {
+      font-size: 0.9rem;
+      color: #3a3a3a;
+      line-height: 1.75;
+      background: #f8f6f1;
+      border: 1px solid #d8d2c8;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      #screen-start, #screen-result { padding: 30px 22px; }
+      .question-card { padding: 24px 22px; }
+      .site-header h1 { font-size: 1.4rem; }
+      .nota-display { font-size: 3.5rem; }
+      .info-row, .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- CABECERA PERMANENTE -->
+  <div class="site-header">
+    <div class="inst">Derecho Civil Privado · CCyCN</div>
+    <h1>Evaluación de Contratos</h1>
+    <div class="subtitle">Parte General · Contratos en Particular · Módulos 3 y 4</div>
+  </div>
+
+  <!-- INICIO -->
+  <div id="screen-start">
+    <h2>Instrucciones del examen</h2>
+    <div class="desc">
+      El sistema selecciona <strong>20 preguntas aleatorias</strong> de un banco de <strong>64 reactivos</strong> que cubren la totalidad de los temas desarrollados en los módulos provistos. Las opciones de respuesta también se mezclan en cada intento.
+    </div>
+
+    <div class="info-row">
+      <div class="info-cell">
+        <span class="val">20</span>
+        <span class="lbl">Preguntas por intento</span>
+      </div>
+      <div class="info-cell">
+        <span class="val">64</span>
+        <span class="lbl">Banco de reactivos</span>
+      </div>
+      <div class="info-cell">
+        <span class="val">4</span>
+        <span class="lbl">Opciones por pregunta</span>
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <strong>Respuesta incorrecta:</strong> se marca en rojo y se muestra la justificación con fundamento legal antes de continuar.<br>
+      <strong>Respuesta correcta:</strong> se confirma en verde.<br>
+      <strong>Resultado final:</strong> nota sobre 10, cantidad de aciertos y porcentaje.
+    </div>
+
+    <span id="attempt-label">Banco de 64 preguntas · Cada intento selecciona 20 al azar</span>
+    <button class="btn" onclick="startQuiz()">Iniciar evaluación</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="screen-quiz">
+    <div class="quiz-topbar">
+      <span class="q-counter" id="progress-text">Pregunta 1 de 20</span>
+      <span class="q-score" id="score-text">Correctas: 0</span>
+    </div>
+    <div class="prog-track">
+      <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-topic" id="q-module"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts-list" id="q-opts"></div>
+
+      <div class="feedback fb-correct" id="fb-correct">
+        <div class="fb-title">Respuesta correcta</div>
+        <div class="fb-body" id="fb-correct-text"></div>
+      </div>
+      <div class="feedback fb-wrong" id="fb-wrong">
+        <div class="fb-title">Respuesta incorrecta — Justificación</div>
+        <div class="fb-body" id="fb-wrong-text"></div>
+      </div>
+    </div>
+
+    <div class="next-row" id="next-row">
+      <button class="btn" id="next-btn" onclick="nextQuestion()">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div id="screen-result">
+    <div class="result-header">Resultado del examen</div>
+    <div class="nota-display" id="nota-display"></div>
+    <div class="nota-label" id="nota-label"></div>
+
+    <div class="stats-row">
+      <div class="stat-cell sc-ok">
+        <span class="stat-num" id="res-ok">0</span>
+        <span class="stat-lbl">Correctas</span>
+      </div>
+      <div class="stat-cell sc-err">
+        <span class="stat-num" id="res-err">0</span>
+        <span class="stat-lbl">Incorrectas</span>
+      </div>
+      <div class="stat-cell sc-pct">
+        <span class="stat-num" id="res-pct">0%</span>
+        <span class="stat-lbl">Porcentaje</span>
+      </div>
+    </div>
+
+    <div class="result-msg" id="result-msg"></div>
+
+    <div class="btn-group">
+      <button class="btn" onclick="startQuiz()">Nuevo intento</button>
+      <button class="btn btn-outline" onclick="goHome()">Volver al inicio</button>
+    </div>
+  </div>
+
+</div>
+<script>
+// ═══════════════════════════════════════════════════════════════
+// BANCO DE PREGUNTAS — 64 reactivos
+// ═══════════════════════════════════════════════════════════════
+const BANK = [
+  // ── BLOQUE 1: Definición, autonomía de la voluntad ──────────
+  {
+    module: "Parte General · Art. 957 CCyCN",
+    q: "¿Qué artículo del CCyCN define legalmente al contrato?",
+    opts: ["Art. 958 — Libertad contractual","Art. 961 — Principio de buena fe","Art. 957 — Definición de contrato","Art. 972 — La oferta"],
+    correct: 2,
+    just: "El Art. 957 CCyCN define al contrato como el acto jurídico mediante el cual dos o más partes manifiestan su consentimiento para crear, regular, modificar, transferir o extinguir relaciones jurídicas patrimoniales."
+  },
+  {
+    module: "Parte General · Principios rectores",
+    q: "¿Cuál es el principio que establece que 'lo pactado obliga'?",
+    opts: ["Favor debitoris","Buena fe objetiva","Pacta sunt servanda","Exceptio non adimpleti contractus"],
+    correct: 2,
+    just: "El principio pacta sunt servanda ('lo pactado obliga') determina que, una vez celebrado el contrato, las partes deben cumplirlo como si fuera una ley particular creada por ellas. La voluntad declarada es obligatoria (autorresponsabilidad)."
+  },
+  {
+    module: "Parte General · Art. 958 CCyCN",
+    q: "Según el Art. 958 CCyCN, ¿cuáles son los límites a la libertad contractual?",
+    opts: ["Solo la ley","La ley y el orden público","La moral y las buenas costumbres","La ley, el orden público, la moral y las buenas costumbres"],
+    correct: 3,
+    just: "El Art. 958 CCyCN establece que las partes son libres para contratar y fijar el contenido del contrato, pero esa libertad tiene como límites la ley, el orden público, la moral y las buenas costumbres."
+  },
+  {
+    module: "Parte General · Art. 961 CCyCN",
+    q: "¿Qué artículo del CCyCN consagra el principio de buena fe contractual?",
+    opts: ["Art. 957","Art. 958","Art. 961","Art. 972"],
+    correct: 2,
+    just: "El Art. 961 CCyCN dispone: 'Los contratos deben celebrarse, interpretarse y ejecutarse de buena fe. Obligan no solo a lo formalmente expresado, sino a todas las consecuencias que razonablemente se habría obligado un contratante cuidadoso y previsor.' Rige toda la vida del contrato."
+  },
+  // ── BLOQUE 2: Clasificación ──────────────────────────────────
+  {
+    module: "Parte General · Clasificación de contratos",
+    q: "¿Cuál es la característica principal de un contrato aleatorio?",
+    opts: ["Las ventajas son conocidas desde la celebración","Las ventajas dependen de un hecho futuro e incierto","Solo obliga a una de las partes","No requiere forma alguna para su validez"],
+    correct: 1,
+    just: "El contrato aleatorio es aquel cuyas ventajas para una o ambas partes dependen de un hecho futuro e incierto (ej.: seguro). Se diferencia del conmutativo, en el que los sacrificios y ventajas son conocidos al momento de celebrarse."
+  },
+  {
+    module: "Parte General · Clasificación de contratos",
+    q: "¿Qué caracteriza a un contrato de adhesión?",
+    opts: ["Ambas partes negocian libremente las cláusulas","Sus cláusulas son predispuestas por una parte; la otra solo puede aceptarlas o rechazarlas","Está regulado expresamente en el CCyCN","Solo puede celebrarse por escrito"],
+    correct: 1,
+    just: "El contrato de adhesión tiene cláusulas predispuestas unilateralmente por una de las partes; la otra solo puede aceptarlas o rechazarlas en bloque, sin negociar. Ejemplo típico: contratos bancarios y de consumo."
+  },
+  {
+    module: "Parte General · Contratos de consumo · Ley 24.240",
+    q: "¿Qué ley regula los contratos de consumo en Argentina y cuál es su nota característica?",
+    opts: ["Ley 26.994 — CCyCN; nota: igualdad de negociación","Ley 24.240 — Defensa del Consumidor; nota: asimetría entre consumidor y proveedor","Ley 25.065 — Tarjetas de crédito; nota: prestaciones recíprocas","Ley 26.361; nota: siempre se requiere escritura pública"],
+    correct: 1,
+    just: "Los contratos de consumo están regulados por la Ley 24.240. Su nota característica es la asimetría entre las partes: el consumidor no puede negociar las condiciones. Los principales problemas son falta de información adecuada, monopolios y estandarización."
+  },
+  // ── BLOQUE 3: Elementos esenciales ──────────────────────────
+  {
+    module: "Parte General · Elementos esenciales",
+    q: "¿Cuáles son los cuatro elementos esenciales del contrato?",
+    opts: ["Condición, cargo, plazo y precio","Evicción, vicios redhibitorios, cláusula resolutoria y buena fe","Sujetos, objeto, causa y forma","Oferta, aceptación, precio y objeto"],
+    correct: 2,
+    just: "Los elementos esenciales son: sujetos (con capacidad y voluntad), objeto (posible, lícito, determinado, apreciable económicamente), causa (razón de ser del contrato) y forma (libre salvo excepciones legales). Sin alguno de ellos el contrato no existe o es nulo."
+  },
+  {
+    module: "Parte General · Consentimiento — Oferta",
+    q: "Según el Art. 972 CCyCN, ¿cuáles son los caracteres de la oferta?",
+    opts: ["Solo debe estar dirigida al público y ser revocable en cualquier momento","Debe ser completa, vinculante y puede retirarse solo antes de que llegue al destinatario","Completa, vinculante y revocable si la comunicación del retiro llega antes o simultáneamente que la oferta","Cualquier propuesta es oferta, independientemente de su contenido"],
+    correct: 2,
+    just: "Conforme el Art. 972 CCyCN, la oferta debe ser: (1) completa —contiene todos los elementos necesarios—, (2) vinculante —su aceptación obliga a las partes—, y (3) revocable —puede retirarse si la comunicación del retiro llega antes o simultáneamente que la oferta (art. 975 CCyCN)."
+  },
+  {
+    module: "Parte General · Consentimiento — Aceptación",
+    q: "¿Cuál es el requisito que debe cumplir la aceptación para perfeccionar el contrato?",
+    opts: ["Puede modificar algunas condiciones menores de la oferta","Debe ser lisa y llana —sin modificar nada— y oportuna —dentro del plazo de vigencia de la oferta—","Solo debe ser oportuna; puede proponer contrapropuestas","Debe hacerse siempre por escrito bajo pena de nulidad"],
+    correct: 1,
+    just: "La aceptación debe ser lisa y llana (sin modificar ningún término de la oferta) y oportuna (dentro del plazo de vigencia). Si modifica algo, pasa a ser una contraoferta, lo que reinicia el proceso. El CCC distingue aceptación expresa, tácita y por silencio."
+  },
+  {
+    module: "Parte General · Consentimiento — Art. 980 CCyCN",
+    q: "¿Qué teoría adopta el CCyCN para el perfeccionamiento del consentimiento entre ausentes?",
+    opts: ["Teoría de la declaración: cuando el aceptante redacta la respuesta","Teoría de la expedición: cuando la despacha","Teoría de la recepción: cuando llega al oferente","Teoría del conocimiento: cuando el oferente la lee"],
+    correct: 2,
+    just: "El Art. 980 CCyCN adopta la teoría de la recepción: el contrato entre ausentes se perfecciona cuando la aceptación llega al domicilio del oferente, sin importar si este la leyó. Las otras tres teorías —declaración, expedición, conocimiento— son rechazadas por el Código."
+  },
+  {
+    module: "Parte General · Elementos — Causa",
+    q: "¿Qué es la 'causa' del contrato y qué consecuencia tiene su ausencia?",
+    opts: ["El precio acordado; sin precio el contrato es gratuito","La razón de ser del contrato —el interés que llevó a cada parte a contratar—; sin causa o con causa ilícita el contrato es nulo","La forma del contrato; sin causa hay nulidad relativa","El objeto del contrato; sin causa el contrato sigue siendo válido"],
+    correct: 1,
+    just: "La causa es la razón de ser del contrato: el interés que motivó a cada parte a celebrarlo (ej.: el vendedor quiere el precio; el comprador quiere la cosa). Sin causa o con causa ilícita, el contrato es nulo. La causa debe existir al celebrarse el contrato."
+  },
+  {
+    module: "Parte General · Elementos — Forma · Art. 1017 CCyCN",
+    q: "¿Cuál es la diferencia entre forma 'ad probationem' y 'ad solemnitatem'?",
+    opts: ["Son sinónimos; ambas generan nulidad si no se cumplen","Ad probationem: la forma es requisito de validez. Ad solemnitatem: solo sirve para probar","Ad probationem: la forma se exige solo para probar; el contrato existe igual. Ad solemnitatem: la forma es requisito de validez y sin ella el contrato es nulo","Ambas permiten probar el contrato con igual efecto"],
+    correct: 2,
+    just: "Ad probationem: la forma se exige solo a efectos probatorios; el contrato vale igual. Ad solemnitatem: la forma es requisito de validez; sin ella el contrato es nulo. Ejemplos de ad solemnitatem: compraventa de inmuebles, sociedad civil, cesión de derechos hereditarios (art. 1017 CCyCN)."
+  },
+  {
+    module: "Parte General · Forma · Art. 1017 CCyCN",
+    q: "¿Cuál de los siguientes contratos requiere escritura pública según el art. 1017 CCyCN?",
+    opts: ["Compraventa de bienes muebles registrables","Mandato general sin representación","Locación habitacional por más de 2 años","Compraventa de inmuebles"],
+    correct: 3,
+    just: "El Art. 1017 CCyCN exige escritura pública para: compraventa de inmuebles, partición extrajudicial de herencias, sociedad civil, convenciones matrimoniales, renta vitalicia, cesión/renuncia de derechos hereditarios y poderes especiales, entre otros."
+  },
+  {
+    module: "Parte General · Forma — Instrumentos privados",
+    q: "¿Qué requisitos deben cumplir los instrumentos privados para ser oponibles a terceros?",
+    opts: ["Solo la firma de las partes","Firma de las partes, doble ejemplar y fecha cierta","Escritura pública y registro","Solo la fecha cierta"],
+    correct: 1,
+    just: "Los instrumentos privados requieren: (1) firma de las partes, (2) doble ejemplar —uno para cada contratante— y (3) fecha cierta para ser oponibles a terceros. Sin fecha cierta, el instrumento solo vale entre las partes pero no puede hacerse valer frente a terceros."
+  },
+  // ── BLOQUE 4: Elementos naturales ───────────────────────────
+  {
+    module: "Parte General · Elementos naturales — Evicción",
+    q: "¿En qué consiste la garantía de evicción en los contratos onerosos?",
+    opts: ["El transmitente responde por defectos ocultos de la cosa","El transmitente garantiza la existencia y legitimidad del derecho transmitido contra reclamos de terceros con causa anterior o contemporánea a la adquisición","El adquirente puede devolver la cosa si no le satisface","Es una cláusula que las partes pueden incorporar voluntariamente"],
+    correct: 1,
+    just: "La evicción opera en contratos onerosos: el transmitente garantiza que ningún tercero, por causa anterior o contemporánea a la adquisición, privará al adquirente del bien mediante sentencia judicial. El alcance del art. 1044 incluye turbaciones de derecho, reclamos por propiedad intelectual y turbaciones de hecho del propio transmitente."
+  },
+  {
+    module: "Parte General · Elementos naturales — Vicios redhibitorios",
+    q: "¿Cuáles son los requisitos de los vicios redhibitorios?",
+    opts: ["Defectos visibles que el adquirente conocía al comprar","Defectos sobrevinientes a la adquisición que reducen el valor","Defectos ocultos graves que hacen la cosa impropia para su destino, que existían al momento de la adquisición","Cualquier defecto de la cosa que el vendedor conozca"],
+    correct: 2,
+    just: "Los vicios redhibitorios son defectos ocultos de la cosa que la hacen impropia para su destino o reducen su utilidad de modo que el adquirente no la hubiera comprado (o hubiera pagado menos) de haberlos conocido. Deben ser graves y haber existido al momento de la adquisición —no sobrevinientes."
+  },
+  {
+    module: "Parte General · Elementos naturales — Art. 1088 CCyCN",
+    q: "La cláusula resolutoria implícita (art. 1088 CCyCN) requiere una interpelación con plazo mínimo de…",
+    opts: ["5 días hábiles","10 días corridos","15 días","30 días"],
+    correct: 2,
+    just: "El art. 1088 CCyCN exige tres condiciones: (1) incumplimiento esencial, (2) mora del deudor y (3) interpelación con plazo no menor a 15 días para cumplir, bajo apercibimiento de resolución. Vencido el plazo, la resolución opera de pleno derecho."
+  },
+  {
+    module: "Parte General · Art. 1088 CCyCN",
+    q: "¿En qué casos opera la resolución por cláusula resolutoria tácita SIN necesidad de interpelación previa?",
+    opts: ["Siempre que el incumplimiento sea culpable","Cuando venció un plazo esencial, el deudor manifestó que no cumplirá, o el cumplimiento es imposible","Solo cuando el contrato es de ejecución inmediata","Nunca; la interpelación es siempre obligatoria"],
+    correct: 1,
+    just: "El art. 1088 CCyCN exceptúa la interpelación cuando: (1) venció un plazo esencial, (2) el deudor manifestó en forma seria y definitiva que no cumplirá, o (3) el cumplimiento devino imposible. En esos casos la resolución opera sin necesidad de interpelar."
+  },
+  // ── BLOQUE 5: Elementos accidentales ────────────────────────
+  {
+    module: "Parte General · Elementos accidentales",
+    q: "¿Qué son los elementos accidentales del contrato?",
+    opts: ["Los que incorpora la ley automáticamente a todo contrato","Los indispensables para la existencia del contrato","Los que las partes incorporan voluntariamente; solo existen si se pactan expresamente","Los que el juez puede integrar cuando las partes no los previeron"],
+    correct: 2,
+    just: "Los elementos accidentales —condición, cargo y plazo— son los que las partes incorporan voluntariamente al contrato. Solo existen si se incluyen expresamente en el acuerdo; no son impuestos por la ley ni son necesarios para la validez del contrato."
+  },
+  {
+    module: "Parte General · Elementos accidentales — Condición y plazo",
+    q: "¿Cuál es la diferencia clave entre condición y plazo como elementos accidentales?",
+    opts: ["Ambos son hechos futuros e inciertos que pueden o no ocurrir","La condición es un hecho futuro e incierto (puede no ocurrir); el plazo es un hecho futuro que fatalmente ocurrirá","El plazo es incierto; la condición siempre ocurrirá","No hay diferencia conceptual relevante entre condición y plazo"],
+    correct: 1,
+    just: "La condición es un acontecimiento futuro e INCIERTO: puede o no ocurrir (ej.: 'si te recibís, te dono mi biblioteca'). El plazo es un acontecimiento futuro que FATALMENTE ocurrirá, aunque el momento sea incierto (ej.: 'exigible al fallecimiento de X'). Esta diferencia es esencial."
+  },
+  {
+    module: "Parte General · Elementos accidentales — Cargo",
+    q: "¿Qué es el 'cargo' como elemento accidental del contrato?",
+    opts: ["Un hecho futuro e incierto que suspende el nacimiento del derecho","Una obligación accesoria impuesta al que adquiere un derecho; el derecho se adquiere de inmediato pero con esa obligación accesoria","Una cláusula que anula el contrato si no se cumple","El precio del contrato expresado en términos accesorios"],
+    correct: 1,
+    just: "El cargo es una obligación accesoria impuesta a quien adquiere un derecho (ej.: 'te dono mi casa con el cargo de construir una fundación'). El derecho se adquiere de inmediato, pero si el cargo no se cumple, puede dejarse sin efecto el acto principal. No suspende la adquisición del derecho —eso lo hace la condición suspensiva."
+  },
+  // ── BLOQUE 6: Interpretación ────────────────────────────────
+  {
+    module: "Parte General · Interpretación de contratos",
+    q: "¿Qué es la interpretación 'auténtica' del contrato?",
+    opts: ["La que realiza el juez cuando las partes no acordaron","La que hacen los juristas fijando criterios generales","La que realizan las propias partes, antes, durante o después de la relación contractual","La que surge de los usos y costumbres del lugar"],
+    correct: 2,
+    just: "La interpretación auténtica es la que realizan las propias partes del contrato —antes, durante o después de la relación—. Se distingue de la judicial (la que realiza el juez cuando las partes no acuerdan) y de la doctrinal (la que elaboran los juristas con criterios generales)."
+  },
+  {
+    module: "Parte General · Interpretación — Favor debitoris",
+    q: "¿Qué es el principio 'favor debitoris' en la interpretación contractual?",
+    opts: ["El contrato se interpreta a favor del acreedor para proteger su crédito","En caso de duda insuperable, la interpretación se resuelve a favor del deudor, en el sentido de liberación","Prevalecen siempre los usos y costumbres del lugar","El juez puede integrar el contrato libremente cuando hay duda"],
+    correct: 1,
+    just: "El favor debitoris establece que, agotadas las demás reglas de interpretación, si subsiste la duda sobre el sentido del contrato, se resuelve a favor del deudor (sentido de liberación). Es la última regla en el orden de prioridad interpretativa del CCyCN."
+  },
+  // ── BLOQUE 7: Efectos ────────────────────────────────────────
+  {
+    module: "Parte General · Efectos — Efecto relativo",
+    q: "¿A qué personas producen efectos los contratos según la regla general?",
+    opts: ["A toda la sociedad, en la medida en que les afecte","Solo a las partes firmantes","Solo entre las partes y sus sucesores universales (herederos)","A las partes, sus herederos y cualquier tercero relacionado"],
+    correct: 2,
+    just: "El principio de efecto relativo establece que los contratos producen efectos solo entre las partes y sus sucesores universales (herederos). Las excepciones son: obligaciones intuito personae —cuyas cualidades personales son esenciales— y cuando las partes lo hayan pactado expresamente."
+  },
+  {
+    module: "Parte General · Efectos bilaterales — Exceptio",
+    q: "¿Qué es la 'exceptio non adimpleti contractus'?",
+    opts: ["La posibilidad de resolver el contrato por incumplimiento culpable","Una parte puede negarse a cumplir su prestación si la otra no cumplió previamente la suya","La excepción que habilita modificar el contrato por imprevisión","La nulidad parcial de algunas cláusulas del contrato"],
+    correct: 1,
+    just: "La exceptio non adimpleti contractus permite que una parte se niegue a cumplir su prestación cuando la otra no cumplió la suya. Para exigir el cumplimiento, el reclamante debe probar que ya cumplió o que su plazo aún no venció. Nadie puede exigir lo que no dio."
+  },
+  {
+    module: "Parte General · Efectos — Derechos del acreedor ante incumplimiento",
+    q: "Ante el incumplimiento en un contrato bilateral, ¿qué opciones tiene la parte cumplidora?",
+    opts: ["Solo puede reclamar daños y perjuicios","Solo puede resolver el contrato","Puede elegir entre cumplimiento forzado más daños y perjuicios, o resolución del contrato más daños y perjuicios","Solo puede pedir la reducción del precio"],
+    correct: 2,
+    just: "En contratos bilaterales, ante el incumplimiento de una parte, la parte cumplidora puede optar alternativamente por: (a) exigir el cumplimiento forzado más daños y perjuicios, o (b) resolver el contrato más daños y perjuicios. Elegida una opción, no puede luego ejercerse la otra."
+  },
+  {
+    module: "Parte General · Efectos — Cláusula resolutoria expresa vs. tácita",
+    q: "¿Cuál es la diferencia entre cláusula resolutoria expresa y tácita?",
+    opts: ["La expresa requiere 15 días de interpelación; la tácita opera de pleno derecho","La expresa opera de pleno derecho al comunicarla sin plazo previo; la tácita requiere interpelación con plazo mínimo de 15 días","Ambas requieren sentencia judicial","Solo la expresa produce efectos retroactivos"],
+    correct: 1,
+    just: "La cláusula resolutoria expresa (pactada por las partes) opera de pleno derecho: la resolución se produce al comunicarla, sin otorgar plazo previo. La tácita —que la ley incorpora a todo contrato bilateral— requiere interpelación con plazo mínimo de 15 días (art. 1088 CCyCN)."
+  },
+  // ── BLOQUE 8: Extinción ──────────────────────────────────────
+  {
+    module: "Parte General · Extinción — Rescisión bilateral (distracto)",
+    q: "¿Qué es el 'distracto' en materia contractual?",
+    opts: ["Una forma de resolución unilateral por incumplimiento","La revocación de un contrato gratuito por ingratitud","La rescisión bilateral o extinción por mutuo acuerdo entre las partes","La nulidad relativa del contrato por vicio de la voluntad"],
+    correct: 2,
+    just: "El distracto o rescisión bilateral es la extinción del contrato por mutuo acuerdo: las partes que eligieron obligarse, eligen desobligarse. Produce efectos para el futuro (ex nunc); las obligaciones ya cumplidas quedan firmes. Respecto de terceros, opera siempre para el futuro."
+  },
+  {
+    module: "Parte General · Extinción — Rescisión vs. Resolución",
+    q: "¿Cuál es la diferencia en cuanto a los efectos entre la rescisión bilateral y la resolución?",
+    opts: ["Son iguales; ambas producen efectos retroactivos","La resolución tiene efectos para el futuro; la rescisión, retroactivos","La rescisión bilateral tiene efectos para el futuro (ex nunc); la resolución tiene efectos retroactivos (ex tunc)","Ambas tienen efectos para el futuro, pero solo la resolución requiere acuerdo"],
+    correct: 2,
+    just: "La rescisión bilateral (distracto) tiene efectos para el futuro (ex nunc): las obligaciones ya cumplidas quedan firmes. La resolución opera con efectos retroactivos (ex tunc): todo vuelve al estado anterior al contrato. Esta diferencia es fundamental para el examen."
+  },
+  {
+    module: "Parte General · Extinción — Revocación",
+    q: "¿A qué tipo de contratos se aplica principalmente la revocación como modo de extinción?",
+    opts: ["Contratos bilaterales y onerosos","Contratos unilaterales o gratuitos","Contratos de ejecución continuada","Contratos formales que requieren escritura pública"],
+    correct: 1,
+    just: "La revocación es un acto unilateral que deja sin efecto el contrato por la sola voluntad de una parte. Se aplica principalmente a contratos unilaterales o gratuitos. Ej.: el mandante revoca el poder al mandatario; el donante revoca la donación por ingratitud del donatario."
+  },
+  {
+    module: "Parte General · Extinción — Nulidad",
+    q: "¿Cuál es la consecuencia principal de la nulidad absoluta a diferencia de la relativa?",
+    opts: ["La nulidad absoluta puede confirmarse por la parte interesada; la relativa no","La nulidad absoluta protege el interés público y no puede confirmarse; la relativa protege el interés particular y sí puede ser confirmada","La nulidad absoluta solo invalida cláusulas; la relativa invalida todo el acto","Son sinónimos en el CCyCN actual"],
+    correct: 1,
+    just: "La nulidad absoluta protege el interés público y no puede confirmarse por las partes. La nulidad relativa protege el interés de una de las partes y sí puede ser confirmada por quien la invoca. Ambas pueden ser manifiestas o no manifiestas, y completas o parciales."
+  },
+  {
+    module: "Parte General · Extinción — Imprevisión",
+    q: "¿Cuáles son los requisitos de la doctrina de la imprevisión para resolver o readecuar el contrato?",
+    opts: ["Solo que la prestación se vuelva más costosa de lo esperado","Causa sobreviniente, extraordinaria e imprevisible, externa al deudor y excesiva onerosidad que destruya el equilibrio original","Que el deudor lo invoque dentro de los 30 días de ocurrido el hecho","Que las partes hayan pactado la posibilidad de cambio"],
+    correct: 1,
+    just: "La imprevisión requiere: (1) causa sobreviniente —posterior a la celebración—, (2) extraordinaria e imprevisible —no razonablemente previsible al contratar—, (3) externa —no atribuible a quien la invoca—, y (4) excesiva onerosidad que destruya el equilibrio original de las prestaciones."
+  },
+  // ── BLOQUE 9: Compraventa ────────────────────────────────────
+  {
+    module: "Contratos en particular · Compraventa — Art. 1123 CCyCN",
+    q: "¿Qué artículo del CCyCN define la compraventa?",
+    opts: ["Art. 1187","Art. 1251","Art. 1172","Art. 1123"],
+    correct: 3,
+    just: "El Art. 1123 CCyCN define la compraventa: 'hay compraventa si una de las partes se obliga a transferir la propiedad de una cosa, y la otra a pagar un precio en dinero'. Las partes son el vendedor (transfiere la propiedad) y el comprador (paga el precio y recibe la cosa)."
+  },
+  {
+    module: "Contratos en particular · Compraventa — Boleto",
+    q: "¿Qué derecho genera el boleto de compraventa de un inmueble?",
+    opts: ["La transferencia inmediata del dominio","Un derecho real de uso y goce","Solo un derecho personal: la obligación de escriturar","Un derecho real de superficie sobre el inmueble"],
+    correct: 2,
+    just: "En inmuebles, el dominio solo se transfiere por escritura pública. El boleto de compraventa genera únicamente un derecho personal: la obligación de escriturar. El comprador puede adquirir posesión, pero no el derecho real de dominio."
+  },
+  {
+    module: "Contratos en particular · Compraventa — Art. 1170 CCyCN",
+    q: "Para que el comprador de buena fe con boleto tenga prioridad sobre terceros con cautelares, ¿qué porcentaje mínimo del precio debe haber pagado antes de la traba?",
+    opts: ["10% del precio pactado","25% del precio pactado","50% del precio pactado","El precio íntegro"],
+    correct: 1,
+    just: "Art. 1170 CCyCN: el comprador de buena fe tiene prioridad sobre terceros con cautelares si: contrató con el titular registral, pagó mínimo el 25% del precio antes de la traba de la cautelar, el boleto tiene fecha cierta y la adquisición tiene publicidad suficiente."
+  },
+  {
+    module: "Contratos en particular · Compraventa — Pactos especiales",
+    q: "¿Cuál es el plazo máximo del pacto de retroventa en inmuebles?",
+    opts: ["2 años desde la celebración","3 años desde la escrituración","5 años desde la celebración","10 años desde la entrega"],
+    correct: 2,
+    just: "El plazo máximo para los pactos especiales —retroventa, reventa, preferencia— es de 5 años en inmuebles y 2 años en muebles, desde la celebración del contrato. Es perentorio e improrrogable; si se pacta un plazo mayor, se reduce al máximo legal."
+  },
+  {
+    module: "Contratos en particular · Compraventa — Obligaciones del vendedor",
+    q: "¿A cargo de quién quedan los gastos de entrega en la compraventa, salvo pacto en contrario?",
+    opts: ["Del comprador","Del vendedor","Se dividen en partes iguales","Los paga el escribano interviniente"],
+    correct: 1,
+    just: "Art. 1138 CCyCN: los gastos de entrega son a cargo del vendedor, salvo pacto en contrario. En inmuebles, también son a cargo del vendedor el estudio del título, la mensura y los tributos que gravan la transmisión."
+  },
+  {
+    module: "Contratos en particular · Compraventa — Perecimiento",
+    q: "Si la cosa cierta vendida perece totalmente antes de que el contrato se perfeccione, ¿qué ocurre?",
+    opts: ["El contrato sigue vigente y el vendedor debe entregar otra cosa equivalente","El contrato queda sin efecto","El contrato es válido pero el comprador solo puede reclamar daños","El riesgo pasa al comprador desde la oferta"],
+    correct: 1,
+    just: "Art. 1130 CCyCN: si la cosa cierta que debía venderse deja de existir al momento de perfeccionarse el contrato, el contrato queda sin efecto. Si el perecimiento es parcial, el comprador puede optar entre resolver el contrato o aceptarlo con reducción del precio."
+  },
+  // ── BLOQUE 10: Permuta ───────────────────────────────────────
+  {
+    module: "Contratos en particular · Permuta — Art. 1172 CCyCN",
+    q: "¿Cómo se define la permuta según el art. 1172 CCyCN?",
+    opts: ["Una parte entrega dinero y recibe una cosa a cambio","Una parte entrega una cosa para uso gratuito y la otra la devuelve","Las partes se obligan recíprocamente a transferirse el dominio de cosas que no son dinero","Una parte cede un crédito y recibe otro crédito"],
+    correct: 2,
+    just: "Art. 1172 CCyCN: 'hay permuta si las partes se obligan recíprocamente a transferirse el dominio de cosas que no son dinero'. También llamada trueque. Las partes se denominan copermutantes y soportan los gastos en partes iguales."
+  },
+  // ── BLOQUE 11: Contratos preliminares ───────────────────────
+  {
+    module: "Contratos en particular · Contratos preliminares",
+    q: "¿Cuál es el plazo máximo de los contratos preliminares?",
+    opts: ["6 meses, prorrogable","1 año, perentorio e improrrogable","2 años, renovable","5 años, prorrogable por acuerdo"],
+    correct: 1,
+    just: "Los contratos preliminares tienen como único objeto obligar a celebrar un contrato definitivo en el futuro. Su plazo máximo es de 1 año, perentorio e improrrogable. Si se pacta un plazo mayor, se reduce al máximo legal."
+  },
+  {
+    module: "Contratos en particular · Contratos preliminares",
+    q: "¿Cuál es la diferencia entre la 'promesa de contrato' y el 'contrato de opción'?",
+    opts: ["Son sinónimos; ambos obligan a ambas partes por igual","Promesa: ambas partes se obligan a celebrar el definitivo. Opción: solo el oferente queda obligado; basta la aceptación del optante para perfeccionar el contrato","Opción: ambas partes se obligan. Promesa: solo una parte puede ejercerla","No hay diferencia legal entre ambas figuras"],
+    correct: 1,
+    just: "La promesa de contrato obliga a ambas partes a celebrar el contrato definitivo. El contrato de opción solo obliga al oferente: basta con que el optante ejerza su derecho de aceptar para que el contrato definitivo quede perfeccionado, sin necesidad de nueva oferta."
+  },
+  // ── BLOQUE 12: Locación ──────────────────────────────────────
+  {
+    module: "Contratos en particular · Locación — Art. 1187 CCyCN",
+    q: "¿Qué artículo del CCyCN regula el contrato de locación?",
+    opts: ["Art. 1123","Art. 1251","Art. 1319","Art. 1187"],
+    correct: 3,
+    just: "Art. 1187 CCyCN: 'hay contrato de locación si una parte se obliga a otorgar a la otra el uso y goce temporario de una cosa, a cambio del pago de un precio en dinero'. Las partes son el locador (arrendador) y el locatario (arrendatario / inquilino)."
+  },
+  {
+    module: "Contratos en particular · Locación — Art. 1198 CCyCN",
+    q: "¿Cuál es el plazo mínimo legal de la locación, cualquiera sea su destino?",
+    opts: ["6 meses","1 año","2 años","3 años"],
+    correct: 2,
+    just: "Art. 1198 CCyCN: si el contrato carece de plazo expreso y determinado mayor, se considera celebrado por el plazo mínimo legal de 2 años, cualquiera sea su destino. Es de orden público: toda cláusula que lo reduzca es nula."
+  },
+  {
+    module: "Contratos en particular · Locación — Art. 1197 CCyCN",
+    q: "¿Cuáles son los plazos máximos de la locación según el art. 1197 CCyCN?",
+    opts: ["Habitacional: 10 años; otros destinos: 20 años","Habitacional: 20 años; otros destinos (comercial, industrial): 50 años","Habitacional: 5 años; otros destinos: 10 años","Habitacional y otros destinos: 10 años por igual"],
+    correct: 1,
+    just: "Art. 1197 CCyCN: el plazo máximo es de 20 años para destino habitacional y de 50 años para otros destinos (comercial, industrial, etc.). Son de orden público; el plazo se computa desde el inicio y las renovaciones no pueden superar el total."
+  },
+  {
+    module: "Contratos en particular · Locación — Art. 1218 CCyCN",
+    q: "Si vence el plazo de una locación y el locatario continúa en la tenencia sin oposición del locador, ¿qué ocurre?",
+    opts: ["Hay tácita reconducción por igual período","El locatario pierde el derecho de tenencia inmediatamente","El contrato se renueva automáticamente por 2 años","No hay tácita reconducción; el contrato sigue hasta que cualquiera lo dé por concluido mediante comunicación fehaciente"],
+    correct: 3,
+    just: "Art. 1218 CCyCN: vencido el plazo, NO hay tácita reconducción. El contrato continúa en los mismos términos originales hasta que cualquiera de las partes lo dé por concluido mediante comunicación fehaciente. El locatario no queda desprotegido, pero el locador puede ponerle fin."
+  },
+  {
+    module: "Contratos en particular · Locación — Art. 1222 CCyCN",
+    q: "En locación habitacional, ¿cuál es el plazo mínimo de intimación previa al desalojo por falta de pago?",
+    opts: ["5 días hábiles desde la notificación","7 días corridos","10 días corridos desde la recepción","15 días hábiles"],
+    correct: 2,
+    just: "Art. 1222 CCyCN: antes de demandar el desalojo por falta de pago en locación habitacional, el locador debe intimar fehacientemente al locatario con un plazo mínimo de 10 días corridos desde la recepción, indicando el lugar de pago."
+  },
+  {
+    module: "Contratos en particular · Locación — Art. 1219 CCyCN",
+    q: "¿Cuáles son las causales de resolución imputable al locatario (art. 1219 CCyCN)?",
+    opts: ["Falta de pago de 3 períodos consecutivos","Cambio de destino o uso irregular, falta de conservación o abandono, y falta de pago de 2 períodos consecutivos","Solo el cambio de destino de la cosa","Únicamente la falta de pago de alquiler"],
+    correct: 1,
+    just: "Art. 1219 CCyCN: la resolución imputable al locatario procede por: (1) cambio de destino o uso irregular, (2) falta de conservación o abandono de la cosa, y (3) falta de pago de 2 períodos consecutivos. Son causales alternativas, no necesitan concurrir."
+  },
+  {
+    module: "Contratos en particular · Locación — Art. 1221 CCyCN",
+    q: "Si el locatario resuelve anticipadamente la locación de un inmueble habiendo transcurrido más de 1 año, ¿qué indemnización debe al locador?",
+    opts: ["3 meses de alquiler","2 meses de alquiler","1 mes y medio de alquiler","1 mes de alquiler"],
+    correct: 3,
+    just: "Art. 1221 inc. a CCyCN: si la cosa es un inmueble y han transcurrido 6 meses de contrato, el locatario puede resolver con notificación fehaciente. La indemnización es: dentro del primer año → 1 mes y medio de alquiler; transcurrido el primer año → 1 mes de alquiler."
+  },
+  {
+    module: "Contratos en particular · Locación — Obligaciones del locatario",
+    q: "¿Qué mejoras puede reclamar el locatario al finalizar la locación?",
+    opts: ["Todas las mejoras realizadas con autorización del locador","Las mejoras útiles y las de lujo","Solo las mejoras necesarias; no las útiles ni las de lujo","Ninguna mejora; el locatario no tiene derecho a reembolso"],
+    correct: 2,
+    just: "Art. 1211 CCyCN: el locatario no puede reclamar mejoras útiles ni de lujo, pero sí puede reclamar mejoras necesarias (aquellas sin las cuales la cosa se deterioraría o no podría usarse). Las mejoras útiles y de lujo quedan en beneficio del inmueble sin derecho a reembolso."
+  },
+  {
+    module: "Contratos en particular · Locación — Sublocación",
+    q: "¿Cuándo puede el locatario sublocar y qué procedimiento debe seguir?",
+    opts: ["Solo con autorización escrita previa del locador","Puede sublocar parte de la cosa si no hay pacto en contrario; debe notificar al locador, quien tiene 10 días para oponerse; el silencio implica conformidad","Nunca puede sublocar sin autorización expresa","Puede sublocar libremente toda la cosa sin ningún requisito"],
+    correct: 1,
+    just: "Art. 1214 CCyCN: el locatario puede sublocar parte de la cosa si no hay pacto en contrario. Debe notificar al locador indicando nombre, domicilio del sublocatario y destino. El locador tiene 10 días para oponerse; el silencio implica conformidad. No puede sublocar la totalidad."
+  },
+  // ── BLOQUE 13: Obra y servicios ──────────────────────────────
+  {
+    module: "Contratos en particular · Obra y servicios — Art. 1252 CCyCN",
+    q: "Según el art. 1252 CCyCN, ¿cuándo existe contrato de servicios y cuándo contrato de obra?",
+    opts: ["Servicios: bajo dependencia del comitente. Obra: trabajo independiente","Servicios: la obligación consiste en realizar cierta actividad, independientemente de su eficacia. Obra: se promete un resultado eficaz, reproducible o susceptible de entrega","Son sinónimos regulados de igual modo","Obra: el comitente provee los materiales. Servicios: los provee el contratista"],
+    correct: 1,
+    just: "Art. 1252 CCyCN: si hay duda, se entiende que hay contrato de servicios cuando la obligación consiste en realizar cierta actividad independiente de su eficacia. Hay contrato de obra cuando se promete un resultado eficaz, reproducible o susceptible de entrega."
+  },
+  {
+    module: "Contratos en particular · Obra — Art. 1273 CCyCN",
+    q: "¿Cuál es el alcance de la responsabilidad del constructor de obra en inmueble destinado a larga duración (art. 1273 CCyCN)?",
+    opts: ["Solo responde si los materiales los proveyó él mismo","Responde por daños que comprometan la solidez o hagan la obra impropia para su destino; solo se libera probando causa ajena","Responde únicamente frente al comitente, no frente a adquirentes posteriores","No responde por el vicio del suelo si el terreno pertenece al comitente"],
+    correct: 1,
+    just: "Art. 1273 CCyCN: el constructor responde al comitente y al adquirente por los daños que comprometan la solidez de la obra o la hagan impropia para su destino. Solo se libera probando causa ajena. No son causa ajena: el vicio del suelo (aunque el terreno sea del comitente o de un tercero) ni el vicio de los materiales (aunque no los haya provisto el contratista)."
+  },
+  // ── BLOQUE 14: Mandato ───────────────────────────────────────
+  {
+    module: "Contratos en particular · Mandato — Art. 1319 CCyCN",
+    q: "¿Cuáles son las partes del contrato de mandato?",
+    opts: ["Cedente y cesionario","Mutuante y mutuario","Mandante y mandatario","Comitente y contratista"],
+    correct: 2,
+    just: "En el mandato (art. 1319 CCyCN), el mandante es quien encomienda los actos y otorga el poder (representado), y el mandatario es quien actúa en nombre y por cuenta del mandante (representante / apoderado). El mandato se presume oneroso."
+  },
+  {
+    module: "Contratos en particular · Mandato — Art. 1320 CCyCN",
+    q: "¿Cuándo actúa el mandatario 'sin representación'?",
+    opts: ["Cuando actúa en nombre del mandante con poder expreso","Cuando actúa en nombre propio pero en interés del mandante, sin poder otorgado por este","Cuando el mandato es verbal y tácito","Cuando supera los límites del mandato conferido"],
+    correct: 1,
+    just: "En el mandato sin representación (art. 1320 CCyCN), el mandatario actúa en nombre propio pero en interés del mandante. No hay poder otorgado y los actos no obligan directamente al mandante frente a terceros. El mandante puede ratificar los actos realizados en su interés."
+  },
+  {
+    module: "Contratos en particular · Mandato — Extralimitación",
+    q: "Si el mandatario excede los límites del mandato, ¿cuál es la consecuencia frente a terceros?",
+    opts: ["El acto es siempre válido y obliga al mandante","El acto es nulo si el tercero conocía la extralimitación, salvo ratificación posterior del mandante","El mandatario asume todas las obligaciones personalmente en todos los casos","El mandante confirma o rechaza siempre, sin importar si el tercero sabía"],
+    correct: 1,
+    just: "Si el mandatario excede los límites del mandato sin ratificación posterior del mandante, el acto es nulo respecto del mandante, siempre que el tercero haya conocido esa situación. Si actúa dentro de los límites, los actos se consideran realizados por el mandante personalmente."
+  },
+  {
+    module: "Contratos en particular · Mandato — Art. 1329 CCyCN",
+    q: "¿Por qué causa exclusiva del mandante se extingue el contrato de mandato?",
+    opts: ["Renuncia del mandatario","Muerte del mandatario","Revocación del mandante","Vencimiento del plazo pactado"],
+    correct: 2,
+    just: "El mandato (art. 1329 CCyCN) puede extinguirse por: vencimiento del plazo, ejecución del negocio, revocación del mandante, renuncia del mandatario, o muerte/incapacidad de cualquiera de las partes. La revocación es la causa activa exclusiva del mandante."
+  },
+  {
+    module: "Contratos en particular · Mandato — Obligaciones del mandante",
+    q: "¿Cuáles son las obligaciones del mandante (art. 1328 CCyCN)?",
+    opts: ["Solo pagar la retribución al mandatario","Suministrar los medios necesarios, indemnizar daños, liberar al mandatario de las obligaciones asumidas con terceros y pagar la retribución","Ejecutar personalmente el mandato cuando el mandatario lo requiera","Solo compensar los gastos ordinarios de la gestión"],
+    correct: 1,
+    just: "Art. 1328 CCyCN: el mandante debe: (1) suministrar los medios necesarios y compensar gastos razonables, (2) indemnizar los daños sufridos por el mandatario en la ejecución —no imputables a este—, (3) liberar al mandatario de las obligaciones asumidas con terceros, y (4) pagar la retribución."
+  },
+  // ── BLOQUE 15: Comodato ──────────────────────────────────────
+  {
+    module: "Contratos en particular · Comodato — Art. 1533 CCyCN",
+    q: "¿Qué ocurre con el contrato de comodato si se pacta un precio por el uso de la cosa?",
+    opts: ["Continúa siendo comodato pero con contraprestación","Se convierte en un contrato de mutuo","Pasa a ser un contrato de locación","Se convierte en un contrato de permuta"],
+    correct: 2,
+    just: "El comodato es esencialmente gratuito (art. 1533 CCyCN). Si se establece un precio por el uso de la cosa, el contrato pierde su naturaleza de comodato y pasa a ser una locación de cosas. La gratuidad es un elemento tipificante."
+  },
+  {
+    module: "Contratos en particular · Comodato — Art. 1535 CCyCN",
+    q: "¿Quiénes tienen prohibido celebrar contrato de comodato según el art. 1535 CCyCN?",
+    opts: ["Las personas menores de 18 años","Los tutores, curadores y apoyos respecto de los bienes de las personas bajo su representación, y los administradores de bienes ajenos sin facultades expresas","Solo los representantes legales del Estado","Los mandatarios que actúan sin poder expreso"],
+    correct: 1,
+    just: "Art. 1535 CCyCN: no pueden celebrar comodato: los tutores, curadores y apoyos respecto de los bienes de las personas incapaces o con capacidad restringida bajo su representación; y los administradores de bienes ajenos —públicos o privados— respecto de los confiados a su gestión, salvo que tengan facultades expresas para ello."
+  },
+  {
+    module: "Contratos en particular · Comodato — Art. 1536 CCyCN",
+    q: "¿Por qué deterioro causado por caso fortuito responde el comodatario?",
+    opts: ["Nunca; el caso fortuito siempre lo exime","Solo responde si el deterioro fue causado por culpa","Responde incluso por caso fortuito, salvo que pruebe que el daño habría ocurrido igual en poder del comodante","Solo responde si la cosa era fungible"],
+    correct: 2,
+    just: "Art. 1536 CCyCN: el comodatario responde por la pérdida o deterioro, incluso causados por caso fortuito, salvo que pruebe que el daño habría ocurrido igualmente si la cosa hubiera permanecido en poder del comodante. El estándar de responsabilidad es más severo que el ordinario."
+  },
+  // ── BLOQUE 16: Comodato vs. Mutuo ───────────────────────────
+  {
+    module: "Contratos en particular · Comodato vs. Mutuo",
+    q: "¿Cuál es la diferencia fundamental entre comodato y mutuo?",
+    opts: ["Ambos transfieren la propiedad de la cosa al que la recibe","En el comodato el comodante conserva el dominio y se devuelve la misma cosa; en el mutuo la propiedad pasa al mutuario y se devuelve otra de igual especie y calidad","El comodato es oneroso y el mutuo es gratuito","En ambos siempre se devuelve la misma cosa individualmente"],
+    correct: 1,
+    just: "En el comodato: el comodante conserva el dominio y el comodatario devuelve la misma cosa. En el mutuo: la propiedad pasa al mutuario, quien devuelve otra cosa de igual especie y calidad. El comodato es siempre gratuito; el mutuo es oneroso salvo pacto en contrario."
+  },
+  // ── BLOQUE 17: Cesión de derechos ───────────────────────────
+  {
+    module: "Contratos en particular · Cesión — Art. 1618 CCyCN",
+    q: "La cesión de derechos, ¿qué forma requiere como mínimo?",
+    opts: ["Puede celebrarse verbalmente","Debe hacerse por escrito (instrumento público o privado según el caso)","Siempre requiere escritura pública","No requiere forma especial"],
+    correct: 1,
+    just: "Art. 1618 CCyCN: la cesión debe hacerse por escrito. Requieren escritura pública: cesión de derechos hereditarios, cesión de derechos litigiosos (si involucran derechos reales sobre inmuebles) y cesión de derechos derivados de un acto instrumentado en escritura pública."
+  },
+  {
+    module: "Contratos en particular · Cesión — Efectos y preferencia",
+    q: "En un conflicto entre varios cesionarios de un mismo crédito, ¿quién tiene preferencia?",
+    opts: ["Quien cedió primero el derecho","Quien pagó mayor precio por la cesión","Quien notificó primero al deudor cedido","Todos quedan en igualdad de condiciones siempre"],
+    correct: 2,
+    just: "Cuando concurren varios cesionarios del mismo crédito, tiene preferencia quien notificó primero al deudor cedido. Si todas las notificaciones fueron hechas el mismo día, quedan en igualdad de condiciones. La notificación es el hecho determinante de la prioridad."
+  },
+  {
+    module: "Contratos en particular · Cesión — Art. 1617 CCyCN",
+    q: "¿Qué derechos NO pueden cederse según el art. 1617 CCyCN?",
+    opts: ["Los derechos condicionales o eventuales","Los derechos litigiosos","Los derechos inherentes a la persona humana","Los derechos derivados de contratos aleatorios"],
+    correct: 2,
+    just: "Art. 1617 CCyCN: no pueden cederse los derechos inherentes a la persona humana. Todo otro derecho puede cederse, salvo que lo contrario resulte de la ley, la convención que lo origina, o la naturaleza del derecho. Sí pueden cederse créditos condicionales, eventuales, aleatorios y litigiosos."
+  },
+  // ── BLOQUE 18: Mutuo ─────────────────────────────────────────
+  {
+    module: "Contratos en particular · Mutuo — Art. 1525 CCyCN",
+    q: "¿Qué artículo del CCyCN regula el contrato de mutuo y cómo se caracteriza?",
+    opts: ["Art. 1533 — unilateral y siempre gratuito","Art. 1525 — unilateral, oneroso salvo pacto en contrario; el mutuario devuelve igual cantidad de cosas de la misma especie y calidad","Art. 1614 — bilateral y gratuito","Art. 1187 — el mutuante puede reclamar en cualquier momento la devolución"],
+    correct: 1,
+    just: "Art. 1525 CCyCN: hay contrato de mutuo cuando el mutuante se compromete a entregar al mutuario en propiedad una cantidad de cosas fungibles, y este se obliga a devolver igual cantidad de la misma calidad y especie. Es unilateral (solo obliga al mutuario) y oneroso salvo pacto en contrario."
+  }
+];
+
+// ═══════════════════════════════════════════════════════════════
+// LÓGICA DEL QUIZ
+// ═══════════════════════════════════════════════════════════════
+let attempt = 0, questions = [], current = 0, correct = 0, answered = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  attempt++;
+  questions = shuffle(BANK).slice(0, 20).map(q => {
+    const idx = [0,1,2,3], sh = shuffle(idx);
+    return { ...q, opts: sh.map(i => q.opts[i]), correct: sh.indexOf(q.correct) };
+  });
+  current = 0; correct = 0; answered = false;
+  show('screen-quiz');
+  renderQ();
+}
+
+function show(id) {
+  ['screen-start','screen-quiz','screen-result'].forEach(s => {
+    document.getElementById(s).style.display = (s === id) ? 'block' : 'none';
+  });
+}
+
+function renderQ() {
+  answered = false;
+  const q = questions[current];
+  const L = ['A','B','C','D'];
+  document.getElementById('progress-text').textContent = `Pregunta ${current + 1} de 20`;
+  document.getElementById('score-text').textContent = `Correctas: ${correct}`;
+  document.getElementById('prog-fill').style.width = `${(current / 20) * 100}%`;
+  document.getElementById('q-module').textContent = q.module;
+  document.getElementById('q-text').textContent = q.q;
+
+  const el = document.getElementById('q-opts');
+  el.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.innerHTML = `<span class="opt-letter">${L[i]}</span><span>${opt}</span>`;
+    b.onclick = () => answer(i);
+    el.appendChild(b);
+  });
+
+  document.getElementById('fb-correct').style.display = 'none';
+  document.getElementById('fb-wrong').style.display = 'none';
+  document.getElementById('next-row').style.display = 'none';
+}
+
+function answer(chosen) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => b.disabled = true);
+  const ok = chosen === q.correct;
+  if (ok) {
+    correct++;
+    btns[chosen].classList.add('correct');
+    document.getElementById('fb-correct-text').textContent = q.just;
+    document.getElementById('fb-correct').style.display = 'block';
+  } else {
+    btns[chosen].classList.add('wrong');
+    btns[q.correct].classList.add('correct');
+    document.getElementById('fb-wrong-text').textContent = q.just;
+    document.getElementById('fb-wrong').style.display = 'block';
+  }
+  document.getElementById('score-text').textContent = `Correctas: ${correct}`;
+  document.getElementById('next-row').style.display = 'flex';
+  document.getElementById('next-btn').textContent = current === 19 ? 'Ver resultado' : 'Continuar →';
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= 20) showResult();
+  else renderQ();
+}
+
+function showResult() {
+  show('screen-result');
+  const wrong = 20 - correct;
+  const pct = Math.round((correct / 20) * 100);
+  const nota = (correct / 20 * 10).toFixed(1);
+  document.getElementById('res-ok').textContent = correct;
+  document.getElementById('res-err').textContent = wrong;
+  document.getElementById('res-pct').textContent = pct + '%';
+
+  const nd = document.getElementById('nota-display');
+  const nl = document.getElementById('nota-label');
+  const rm = document.getElementById('result-msg');
+
+  nd.textContent = nota + ' / 10';
+  if (pct >= 90) {
+    nd.className = 'nota-display n-a';
+    nl.textContent = 'Sobresaliente';
+    rm.textContent = `Excelente desempeño. Respondió correctamente ${correct} de 20 reactivos (${pct}%). El nivel de conocimiento sobre los módulos de Contratos es óptimo para el examen.`;
+  } else if (pct >= 70) {
+    nd.className = 'nota-display n-b';
+    nl.textContent = 'Aprobado — Buen nivel';
+    rm.textContent = `Buen desempeño. Acertó ${correct} de 20 preguntas (${pct}%). Se recomienda repasar los temas donde se cometieron errores antes de realizar un nuevo intento.`;
+  } else if (pct >= 50) {
+    nd.className = 'nota-display n-c';
+    nl.textContent = 'Regular — Necesita repaso';
+    rm.textContent = `Respondió correctamente ${correct} de 20 preguntas (${pct}%). Hay conceptos que requieren refuerzo. Se sugiere releer las justificaciones de las respuestas incorrectas y volver a intentarlo.`;
+  } else {
+    nd.className = 'nota-display n-d';
+    nl.textContent = 'Insuficiente — Requiere estudio';
+    rm.textContent = `Acertó ${correct} de 20 preguntas (${pct}%). Se recomienda revisar el material de ambos módulos con detenimiento, prestando especial atención a las justificaciones, antes de realizar un nuevo intento.`;
+  }
+
+  document.getElementById('attempt-label').textContent =
+    `Intento ${attempt} completado — Banco de ${BANK.length} preguntas`;
+}
+
+function goHome() {
+  show('screen-start');
+  document.getElementById('attempt-label').textContent =
+    `Banco de ${BANK.length} preguntas · Cada intento selecciona 20 al azar`;
+}
+
+// init
+document.getElementById('attempt-label').textContent =
+  `Banco de ${BANK.length} preguntas · Cada intento selecciona 20 al azar`;
+</script>
+</body>
+</html>
