@@ -267,11 +267,54 @@
     .fb-wrong .fb-title { color: #7b1d1d; }
     .fb-body { color: #2a2a2a; }
 
-    .next-row {
-      display: none;
-      justify-content: flex-end;
+    /* ── NAVEGACIÓN ── */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-top: 14px;
+      gap: 10px;
     }
+    .nav-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      color: #1a3a6b;
+      border: 2px solid #1a3a6b;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+      font-family: inherit;
+    }
+    .nav-arrow:hover:not(:disabled) { background: #1a3a6b; color: #fff; }
+    .nav-arrow:disabled {
+      border-color: #c9c3b8;
+      color: #b0a898;
+      cursor: default;
+    }
+    .nav-center {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border: 1px solid #c9c3b8;
+      background: #f5f3ef;
+      cursor: pointer;
+      transition: background 0.12s;
+      flex-shrink: 0;
+    }
+    .dot.answered-ok  { background: #2d6a4f; border-color: #2d6a4f; }
+    .dot.answered-err { background: #7b1d1d; border-color: #7b1d1d; }
+    .dot.current      { border-color: #1a3a6b; background: #1a3a6b; }
 
     /* ── RESULTADO ── */
     #screen-result {
@@ -427,8 +470,10 @@
       </div>
     </div>
 
-    <div class="next-row" id="next-row">
-      <button class="btn" id="next-btn" onclick="nextQuestion()">Continuar →</button>
+    <div class="nav-row" id="nav-row">
+      <button class="nav-arrow" id="btn-prev" onclick="goTo(current-1)" disabled>&#8592; Anterior</button>
+      <div class="nav-center" id="dots"></div>
+      <button class="nav-arrow" id="btn-next" onclick="goTo(current+1)" disabled>Siguiente &#8594;</button>
     </div>
   </div>
 
@@ -952,7 +997,9 @@ const BANK = [
 // ═══════════════════════════════════════════════════════════════
 // LÓGICA DEL QUIZ
 // ═══════════════════════════════════════════════════════════════
-let attempt = 0, questions = [], current = 0, correct = 0, answered = false;
+let attempt = 0, questions = [], current = 0, correct = 0;
+// answers[i] = { chosen, ok } | null
+let answers = [];
 
 function shuffle(arr) {
   const a = [...arr];
@@ -966,10 +1013,11 @@ function shuffle(arr) {
 function startQuiz() {
   attempt++;
   questions = shuffle(BANK).slice(0, 20).map(q => {
-    const idx = [0,1,2,3], sh = shuffle(idx);
+    const sh = shuffle([0,1,2,3]);
     return { ...q, opts: sh.map(i => q.opts[i]), correct: sh.indexOf(q.correct) };
   });
-  current = 0; correct = 0; answered = false;
+  current = 0; correct = 0;
+  answers = new Array(20).fill(null);
   show('screen-quiz');
   renderQ();
 }
@@ -981,91 +1029,153 @@ function show(id) {
 }
 
 function renderQ() {
-  answered = false;
   const q = questions[current];
   const L = ['A','B','C','D'];
+  const ans = answers[current];
+
   document.getElementById('progress-text').textContent = `Pregunta ${current + 1} de 20`;
   document.getElementById('score-text').textContent = `Correctas: ${correct}`;
-  document.getElementById('prog-fill').style.width = `${(current / 20) * 100}%`;
+  document.getElementById('prog-fill').style.width = `${((current + 1) / 20) * 100}%`;
   document.getElementById('q-module').textContent = q.module;
   document.getElementById('q-text').textContent = q.q;
 
+  // Opciones
   const el = document.getElementById('q-opts');
   el.innerHTML = '';
   q.opts.forEach((opt, i) => {
     const b = document.createElement('button');
     b.className = 'opt-btn';
     b.innerHTML = `<span class="opt-letter">${L[i]}</span><span>${opt}</span>`;
-    b.onclick = () => answer(i);
+    if (ans !== null) {
+      // Pregunta ya respondida: mostrar resultado, deshabilitar
+      b.disabled = true;
+      if (i === q.correct) b.classList.add('correct');
+      if (i === ans.chosen && !ans.ok) b.classList.add('wrong');
+    } else {
+      b.onclick = () => answer(i);
+    }
     el.appendChild(b);
   });
 
-  document.getElementById('fb-correct').style.display = 'none';
-  document.getElementById('fb-wrong').style.display = 'none';
-  document.getElementById('next-row').style.display = 'none';
+  // Feedback
+  const fbOk  = document.getElementById('fb-correct');
+  const fbErr = document.getElementById('fb-wrong');
+  if (ans !== null) {
+    if (ans.ok) {
+      document.getElementById('fb-correct-text').textContent = q.just;
+      fbOk.style.display  = 'block';
+      fbErr.style.display = 'none';
+    } else {
+      document.getElementById('fb-wrong-text').textContent = q.just;
+      fbErr.style.display = 'block';
+      fbOk.style.display  = 'none';
+    }
+  } else {
+    fbOk.style.display  = 'none';
+    fbErr.style.display = 'none';
+  }
+
+  updateNav();
 }
 
 function answer(chosen) {
-  if (answered) return;
-  answered = true;
+  if (answers[current] !== null) return;
   const q = questions[current];
+  const ok = chosen === q.correct;
+  answers[current] = { chosen, ok };
+  if (ok) correct++;
+
   const btns = document.querySelectorAll('.opt-btn');
   btns.forEach(b => b.disabled = true);
-  const ok = chosen === q.correct;
+  btns[q.correct].classList.add('correct');
+  if (!ok) btns[chosen].classList.add('wrong');
+
+  const fbOk  = document.getElementById('fb-correct');
+  const fbErr = document.getElementById('fb-wrong');
   if (ok) {
-    correct++;
-    btns[chosen].classList.add('correct');
     document.getElementById('fb-correct-text').textContent = q.just;
-    document.getElementById('fb-correct').style.display = 'block';
+    fbOk.style.display  = 'block';
+    fbErr.style.display = 'none';
   } else {
-    btns[chosen].classList.add('wrong');
-    btns[q.correct].classList.add('correct');
     document.getElementById('fb-wrong-text').textContent = q.just;
-    document.getElementById('fb-wrong').style.display = 'block';
+    fbErr.style.display = 'block';
+    fbOk.style.display  = 'none';
   }
+
   document.getElementById('score-text').textContent = `Correctas: ${correct}`;
-  document.getElementById('next-row').style.display = 'flex';
-  document.getElementById('next-btn').textContent = current === 19 ? 'Ver resultado' : 'Continuar →';
+  updateNav();
 }
 
-function nextQuestion() {
-  current++;
-  if (current >= 20) showResult();
-  else renderQ();
+function goTo(idx) {
+  if (idx < 0 || idx >= 20) return;
+  // No puede avanzar a una pregunta no respondida saltando una sin responder
+  if (idx > current && answers[current] === null) return;
+  current = idx;
+  renderQ();
+}
+
+function updateNav() {
+  const allDone = answers.every(a => a !== null);
+
+  // Botón anterior
+  document.getElementById('btn-prev').disabled = (current === 0);
+
+  // Botón siguiente / ver resultado
+  const nextBtn = document.getElementById('btn-next');
+  if (current === 19 && answers[current] !== null) {
+    nextBtn.textContent = 'Ver resultado ✓';
+    nextBtn.disabled = false;
+    nextBtn.onclick = showResult;
+  } else {
+    nextBtn.textContent = 'Siguiente →';
+    nextBtn.disabled = answers[current] === null || current === 19;
+    nextBtn.onclick = () => goTo(current + 1);
+  }
+
+  // Dots
+  const dotsEl = document.getElementById('dots');
+  dotsEl.innerHTML = '';
+  answers.forEach((a, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' +
+      (i === current ? ' current' : '') +
+      (a !== null && a.ok  ? ' answered-ok'  : '') +
+      (a !== null && !a.ok ? ' answered-err' : '');
+    d.title = `Pregunta ${i + 1}`;
+    // Solo navegable si ya fue respondida o es la actual o anterior no respondida contigua
+    const reachable = a !== null || i <= answers.findIndex(x => x === null);
+    if (reachable) d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
 }
 
 function showResult() {
   show('screen-result');
   const wrong = 20 - correct;
-  const pct = Math.round((correct / 20) * 100);
-  const nota = (correct / 20 * 10).toFixed(1);
-  document.getElementById('res-ok').textContent = correct;
+  const pct   = Math.round((correct / 20) * 100);
+  const nota  = (correct / 20 * 10).toFixed(1);
+  document.getElementById('res-ok').textContent  = correct;
   document.getElementById('res-err').textContent = wrong;
   document.getElementById('res-pct').textContent = pct + '%';
 
   const nd = document.getElementById('nota-display');
   const nl = document.getElementById('nota-label');
   const rm = document.getElementById('result-msg');
-
   nd.textContent = nota + ' / 10';
+
   if (pct >= 90) {
-    nd.className = 'nota-display n-a';
-    nl.textContent = 'Sobresaliente';
+    nd.className = 'nota-display n-a'; nl.textContent = 'Sobresaliente';
     rm.textContent = `Excelente desempeño. Respondió correctamente ${correct} de 20 reactivos (${pct}%). El nivel de conocimiento sobre los módulos de Contratos es óptimo para el examen.`;
   } else if (pct >= 70) {
-    nd.className = 'nota-display n-b';
-    nl.textContent = 'Aprobado — Buen nivel';
+    nd.className = 'nota-display n-b'; nl.textContent = 'Aprobado — Buen nivel';
     rm.textContent = `Buen desempeño. Acertó ${correct} de 20 preguntas (${pct}%). Se recomienda repasar los temas donde se cometieron errores antes de realizar un nuevo intento.`;
   } else if (pct >= 50) {
-    nd.className = 'nota-display n-c';
-    nl.textContent = 'Regular — Necesita repaso';
+    nd.className = 'nota-display n-c'; nl.textContent = 'Regular — Necesita repaso';
     rm.textContent = `Respondió correctamente ${correct} de 20 preguntas (${pct}%). Hay conceptos que requieren refuerzo. Se sugiere releer las justificaciones de las respuestas incorrectas y volver a intentarlo.`;
   } else {
-    nd.className = 'nota-display n-d';
-    nl.textContent = 'Insuficiente — Requiere estudio';
+    nd.className = 'nota-display n-d'; nl.textContent = 'Insuficiente — Requiere estudio';
     rm.textContent = `Acertó ${correct} de 20 preguntas (${pct}%). Se recomienda revisar el material de ambos módulos con detenimiento, prestando especial atención a las justificaciones, antes de realizar un nuevo intento.`;
   }
-
   document.getElementById('attempt-label').textContent =
     `Intento ${attempt} completado — Banco de ${BANK.length} preguntas`;
 }
@@ -1076,7 +1186,6 @@ function goHome() {
     `Banco de ${BANK.length} preguntas · Cada intento selecciona 20 al azar`;
 }
 
-// init
 document.getElementById('attempt-label').textContent =
   `Banco de ${BANK.length} preguntas · Cada intento selecciona 20 al azar`;
 </script>
